@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#05070c">
+<title>掌中圣诞树</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#eef3fa;font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;opacity:0;transition:opacity 1.2s}.live #c{opacity:1}
+#v{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px calc(52px + env(safe-area-inset-bottom));transition:opacity .8s}
+.live #intro{opacity:0;pointer-events:none}
+h1{font-weight:400;font-size:clamp(40px,11vw,68px);line-height:1.12;margin:0 0 18px}
+p{font-size:16px;line-height:1.8;margin:0 0 34px;color:#aeb9c9}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+#go{font-size:20px;border-top:1px solid #eef3fa;padding:16px 0;text-align:left;width:100%;max-width:420px}#go:disabled{opacity:.45}
+#demo{font-size:14px;color:#8f9bad;text-align:left}button:focus-visible{outline:1px solid #cfe2ff;outline-offset:4px}
+#msg{min-height:26px;font-size:14px;color:#cfe2ff}
+#hint{position:fixed;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-size:15px;opacity:0;transition:opacity 1s;pointer-events:none;text-shadow:0 0 12px #000}
+.live #hint{opacity:.85}.live #hint.off{opacity:0}
+#tone{position:fixed;left:20px;top:calc(14px + env(safe-area-inset-top));font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s;text-shadow:0 0 10px #000}
+.live.ctl #tone{opacity:.9;pointer-events:auto}
+#flip{position:fixed;right:20px;top:calc(14px + env(safe-area-inset-top));font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s;text-shadow:0 0 10px #000}
+.live.ctl:not(.demo) #flip{opacity:.9;pointer-events:auto}
+</style></head><body>
+<video id="v" playsinline muted autoplay></video><canvas id="c"></canvas>
+<div id="intro"><h1>掌中<br>圣诞树</h1><p>先握拳，光会聚在指尖。<br>摊开手掌，圣诞树在掌上升起；再握拳，它就收回去。</p>
+<div id="msg" role="status"></div><button id="go">打开摄像头</button><button id="demo">不用摄像头，先看看</button></div>
+<div id="hint">握拳聚光，摊开手掌</div><button id="tone">换成银色</button><button id="flip">切换镜头</button>
+<script src="app.js"></script></body></html>
