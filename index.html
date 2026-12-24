@@ -26,4 +26,5 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="intro"><h1>掌中<br>圣诞树</h1><p>先握拳，光会聚在指尖。<br>摊开手掌，圣诞树在掌上升起；再握拳，它就收回去。</p>
 <div id="msg" role="status"></div><button id="go">打开摄像头</button><button id="demo">不用摄像头，先看看</button></div>
 <div id="hint">握拳聚光，摊开手掌</div><button id="tone">换成银色</button><button id="flip">切换镜头</button>
+<script>addEventListener('error',e=>{if(/WebGL/i.test(e.message)){document.getElementById('msg').textContent='这个浏览器不支持 3D 画面。请换 Safari 或 Chrome 打开。';document.getElementById('go').disabled=true;document.getElementById('demo').hidden=true}})</script>
 <script src="app.js"></script></body></html>
